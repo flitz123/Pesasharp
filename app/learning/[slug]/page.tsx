@@ -89,7 +89,7 @@ export default function LearningCategory() {
           {category === "investing" && (
             <li>
               <a
-                href="/tools/investment"
+                href="/tools/investments"
                 className="text-brand hover:underline"
               >
                 Investment Analyzer
@@ -122,4 +122,3 @@ export default function LearningCategory() {
     </div>
   );
 }
-

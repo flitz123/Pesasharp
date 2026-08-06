@@ -4,24 +4,66 @@ import Link from "next/link";
 
 const merch = [
   {
-    id: "shirt1",
-    title: "PesaPlan Classic Tee",
+    id: "1",
+    title: "PesaSharp Classic Tee",
     price: "Ksh 1,500",
-    img: "/merch/shirt1.png",
+    img: "/merch/1.png",
     url: "/api/affiliate/jumia",
   },
   {
-    id: "hoodie1",
-    title: "PesaPlan Hoodie",
-    price: "Ksh 3,000",
-    img: "/merch/hoodie1.png",
+    id: "2",
+    title: "PesaSharp Classic Tee",
+    price: "Ksh 1,500",
+    img: "/merch/2.png",
     url: "/api/affiliate/jumia",
   },
   {
-    id: "cap1",
-    title: "PesaPlan Cap",
-    price: "Ksh 1,000",
-    img: "/merch/cap1.png",
+    id: "3",
+    title: "PesaSharp Classic Tee",
+    price: "Ksh 1,500",
+    img: "/merch/3.png",
+    url: "/api/affiliate/jumia",
+  },
+  {
+    id: "4",
+    title: "PesaSharp Classic Tee",
+    price: "Ksh 1,500",
+    img: "/merch/4.png",
+    url: "/api/affiliate/jumia",
+  },
+  {
+    id: "5",
+    title: "PesaSharp Classic Tee",
+    price: "Ksh 1,500",
+    img: "/merch/5.png",
+    url: "/api/affiliate/jumia",
+  },
+  {
+    id: "6",
+    title: "PesaSharp Classic Tee",
+    price: "Ksh 1,500",
+    img: "/merch/6.png",
+    url: "/api/affiliate/jumia",
+  },
+  {
+    id: "7",
+    title: "PesaSharp Classic Tee",
+    price: "Ksh 1,500",
+    img: "/merch/7.png",
+    url: "/api/affiliate/jumia",
+  },
+  {
+    id: "8",
+    title: "PesaSharp Classic Tee",
+    price: "Ksh 1,500",
+    img: "/merch/8.png",
+    url: "/api/affiliate/jumia",
+  },
+  {
+    id: "9",
+    title: "PesaSharp Classic Tee",
+    price: "Ksh 1,500",
+    img: "/merch/9.png",
     url: "/api/affiliate/jumia",
   },
 ];
@@ -31,7 +73,7 @@ export default function MerchPage() {
     <div className="space-y-6">
       <h1 className="text-2xl font-bold">Merch Store</h1>
       <p className="text-gray-600">
-        Support PesaPlan by grabbing some cool merch! All purchases help fund
+        Support PesaSharp by grabbing some cool merch! All purchases help fund
         free financial education.
       </p>
 

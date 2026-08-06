@@ -1,10 +1,18 @@
 import prisma from "@/lib/prisma";
 
+export const dynamic = "force-dynamic";
+
 export default async function PurchasesPage() {
-  const purchases = await prisma.purchase.findMany({
-    orderBy: { createdAt: "desc" },
-    include: { productRef: true }, // 👈 fetch product relation
-  });
+  let purchases: Array<any> = [];
+
+  try {
+    purchases = await prisma.purchase.findMany({
+      orderBy: { createdAt: "desc" },
+      include: { productRef: true },
+    });
+  } catch (error) {
+    console.error("Failed to load purchases:", error);
+  }
 
   return (
     <div className="space-y-6">
