@@ -1,8 +1,6 @@
 import prisma from "@/lib/prisma";
 import { notFound } from "next/navigation";
-("use client");
-
-import { useState } from "react";
+import CheckoutForm from "@/components/CheckoutForm";
 
 export default async function CheckoutPage({
   params,
@@ -17,12 +15,6 @@ export default async function CheckoutPage({
 
   return <CheckoutForm product={product} />;
 }
-
-// Separate client component for handling form & STK push
-function CheckoutForm({ product }: { product: any }) {
-  const [phone, setPhone] = useState("");
-  const [loading, setLoading] = useState(false);
-  const [message, setMessage] = useState("");
 
   const handlePay = async () => {
     setLoading(true);
