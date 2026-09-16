@@ -1,91 +1,146 @@
 import { NextResponse } from 'next/server';
 
+export const dynamic = 'force-dynamic';
+
+const FALLBACK_VIDEOS = [
+  {
+    id: 'zMeRhyf-Rbg',
+    title: 'The Complete Map to Getting Rich',
+    category: 'Wealth Building',
+  },
+  {
+    id: 'Q2sCfUkd_QY',
+    title: '5 Common Finance Rules That Don’t Apply in Kenya',
+    category: 'Kenya Finance',
+  },
+  {
+    id: '6wRxJBdu7z4',
+    title: 'Beginners Guide to Investing in Shares in Kenya - Nairobi Securities Exchange',
+    category: 'NSE & Stocks',
+  },
+  {
+    id: 'zTsAWwv47AU',
+    title: 'Personal Finance Audit: 19 Questions to Ask Yourself',
+    category: 'Budgeting & Mindset',
+  },
+  {
+    id: 'HktqGtSaleI',
+    title: 'Best Investment Options in Kenya (MMF, SACCOs, Bonds)',
+    category: 'Investing',
+  },
+  {
+    id: 'ymiTz5Og9q0',
+    title: 'Why Reducing Your Personal Expenses is Not Enough!',
+    category: 'Income Growth',
+  },
+];
+
 function normalizePlaylistId(value: string | undefined) {
-    if (!value) return '';
+  if (!value) return '';
+  const raw = value.trim();
+  if (!raw) return '';
 
-    const raw = value.trim();
-    if (!raw) return '';
+  if (/^https?:\/\//i.test(raw) || raw.startsWith('www.')) {
+    try {
+      const url = new URL(raw.includes('://') ? raw : `https://${raw}`);
+      const listId = url.searchParams.get('list');
+      if (listId) return listId;
 
-    if (/^https?:\/\//i.test(raw) || raw.startsWith('www.')) {
-        try {
-            const url = new URL(raw.includes('://') ? raw : `https://${raw}`);
-            const listId = url.searchParams.get('list');
-            if (listId) return listId;
-
-            const segments = url.pathname.split('/').filter(Boolean);
-            return segments[segments.length - 1] || '';
-        } catch {
-            // fall through below
-        }
+      const segments = url.pathname.split('/').filter(Boolean);
+      return segments[segments.length - 1] || '';
+    } catch {
+      // fall through
     }
+  }
 
-    const match = raw.match(/list=([A-Za-z0-9_-]+)/i);
-    if (match) return match[1];
+  const match = raw.match(/list=([A-Za-z0-9_-]+)/i);
+  if (match) return match[1];
 
-    return raw;
+  return raw;
 }
 
 function normalizeVideoId(value: string | undefined) {
-    if (!value) return '';
+  if (!value) return '';
+  const raw = value.trim();
+  if (!raw) return '';
 
-    const raw = value.trim();
-    if (!raw) return '';
-
-    if (/^https?:\/\//i.test(raw) || raw.startsWith('www.')) {
-        try {
-            const url = new URL(raw.includes('://') ? raw : `https://${raw}`);
-            if (url.hostname.includes('youtube.com') || url.hostname.includes('youtu.be')) {
-                if (url.pathname.includes('/embed/')) {
-                    return url.pathname.split('/embed/')[1]?.split('/')[0] || '';
-                }
-                if (url.pathname.startsWith('/shorts/')) {
-                    return url.pathname.split('/shorts/')[1]?.split('/')[0] || '';
-                }
-                return url.searchParams.get('v') || url.pathname.split('/').filter(Boolean).pop() || '';
-            }
-        } catch {
-            // fall through to the simple extraction below
+  if (/^https?:\/\//i.test(raw) || raw.startsWith('www.')) {
+    try {
+      const url = new URL(raw.includes('://') ? raw : `https://${raw}`);
+      if (url.hostname.includes('youtube.com') || url.hostname.includes('youtu.be')) {
+        if (url.pathname.includes('/embed/')) {
+          return url.pathname.split('/embed/')[1]?.split('/')[0] || '';
         }
+        if (url.pathname.startsWith('/shorts/')) {
+          return url.pathname.split('/shorts/')[1]?.split('/')[0] || '';
+        }
+        return url.searchParams.get('v') || url.pathname.split('/').filter(Boolean).pop() || '';
+      }
+    } catch {
+      // fall through
     }
+  }
 
-    const match = raw.match(/[A-Za-z0-9_-]{11}/);
-    return match ? match[0] : raw;
+  const match = raw.match(/[A-Za-z0-9_-]{11}/);
+  return match ? match[0] : raw;
 }
 
 export async function GET(req: Request) {
-    try {
-        const { searchParams } = new URL(req.url);
-        const playlistId = normalizePlaylistId(
-            searchParams.get('playlistId') ||
-            process.env.NEXT_PUBLIC_YT_PLAYLIST_ID ||
-            'PLwarXDNlUyjJ4R_gaIF_ado0gZ0Undk_M'
-        );
-        const key = process.env.YOUTUBE_API_KEY || '';
+  try {
+    const { searchParams } = new URL(req.url);
+    const playlistId = normalizePlaylistId(
+      searchParams.get('playlistId') ||
+        process.env.NEXT_PUBLIC_YT_PLAYLIST_ID ||
+        'PLwarXDNlUyjJ4R_gaIF_ado0gZ0Undk_M'
+    );
+    const key = (process.env.YOUTUBE_API_KEY || '').trim();
 
-        if (!playlistId || !key) {
-            return NextResponse.json({
-                items: [
-                    { id: normalizeVideoId('https://youtu.be/zMeRhyf-Rbg?si=k0nELv3EpRwrvG5O'), title: 'The Complete Map to Getting Rich' },
-                    { id: normalizeVideoId('https://youtu.be/Q2sCfUkd_QY?si=4gFpwLHoO0iyNm1l'), title: '5 Common Finance Rules That Don’t Apply in Kenya' },
-                    { id: normalizeVideoId('https://youtu.be/6wRxJBdu7z4?si=Xn6kgAVcInM_aBWo'), title: 'Beginners Guide to Investing in Shares in Kenya - Nairobi Stock Exchange Investments' },
-                    { id: normalizeVideoId('https://youtu.be/zTsAWwv47AU?si=gduMVmTx7HTqrdcU'), title: 'Personal Finance Audit: 19 Questions to ask yourself' },
-                    { id: normalizeVideoId('https://youtu.be/HktqGtSaleI?si=Ej9XJ7zq-HWy1pQu'), title: 'Best Investment Options in Kenya' },
-                    { id: normalizeVideoId('https://youtu.be/ymiTz5Og9q0?si=_lKWEC7jdPGnjHLU'), title: 'Why Reducing Your Personal Expenses is Not Enough!' },
-                ],
-            });
-        }
+    const isPlaceholderKey =
+      !key ||
+      key === 'your_google_api_key' ||
+      key.startsWith('your_') ||
+      key.includes('placeholder');
 
-        const api = `https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&maxResults=25&playlistId=${playlistId}&key=${key}`;
-        const r = await fetch(api);
-        const j = await r.json();
-
-        const items = (j.items || []).map((it: any) => ({
-            id: normalizeVideoId(it.snippet?.resourceId?.videoId || it.snippet?.thumbnails?.default?.url),
-            title: it.snippet?.title,
-        }));
-
-        return NextResponse.json({ items });
-    } catch (err: any) {
-        return NextResponse.json({ error: err.message }, { status: 500 });
+    if (isPlaceholderKey || !playlistId) {
+      return NextResponse.json({ items: FALLBACK_VIDEOS });
     }
+
+    const api = `https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&maxResults=25&playlistId=${encodeURIComponent(
+      playlistId
+    )}&key=${encodeURIComponent(key)}`;
+
+    const r = await fetch(api, { next: { revalidate: 3600 } });
+    if (!r.ok) {
+      console.warn(`YouTube API returned status ${r.status}, using fallback videos`);
+      return NextResponse.json({ items: FALLBACK_VIDEOS });
+    }
+
+    const j = await r.json();
+    if (!j.items || !Array.isArray(j.items) || j.items.length === 0) {
+      return NextResponse.json({ items: FALLBACK_VIDEOS });
+    }
+
+    const items = j.items
+      .map((it: any) => {
+        const videoId = normalizeVideoId(
+          it.snippet?.resourceId?.videoId || it.snippet?.thumbnails?.default?.url
+        );
+        const title = it.snippet?.title || 'Financial Lesson';
+        if (!videoId || title === 'Private video' || title === 'Deleted video') {
+          return null;
+        }
+        return {
+          id: videoId,
+          title,
+          category: 'Video Lesson',
+        };
+      })
+      .filter(Boolean);
+
+    return NextResponse.json({ items: items.length > 0 ? items : FALLBACK_VIDEOS });
+  } catch (err: any) {
+    console.error('YouTube route error:', err);
+    return NextResponse.json({ items: FALLBACK_VIDEOS });
+  }
 }
+

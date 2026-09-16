@@ -1,13 +1,7 @@
 {
-    "version": 2,
-    "builds": [
-        {
-            "src": "package.json",
-            "use": "@vercel/next"
-        }
-    ],
-    "env": {
-        "NEXT_PUBLIC_YT_PLAYLIST_ID": "PLwarXDNlUyjJ4R_gaIF_ado0gZ0Undk_M",
-        "NEXT_PUBLIC_MARKET_WORKER_URL": ""
-    }
+  "framework": "nextjs",
+  "env": {
+    "NEXT_PUBLIC_YT_PLAYLIST_ID": "PLwarXDNlUyjJ4R_gaIF_ado0gZ0Undk_M",
+    "NEXT_PUBLIC_MARKET_WORKER_URL": ""
+  }
 }
