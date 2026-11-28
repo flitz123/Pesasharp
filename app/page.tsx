@@ -1,4 +1,8 @@
 import Link from 'next/link';
+import Image from 'next/image';
+import hisaLogo from '../assets/Hisa logo.png';
+import binanceLogo from '../assets/Binance logo.png';
+import fxpesaLogo from '../assets/FxPesa logo.jpeg';
 
 export default function Home() {
   return (
@@ -216,6 +220,51 @@ export default function Home() {
           </div>
         </div>
       </div>
+
+      {/* Partners */}
+      <section className="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-gray-100 space-y-5">
+        <div>
+          <span className="text-xs font-bold text-blue-800 uppercase tracking-wider bg-blue-50 px-2.5 py-1 rounded">
+            Check Out Our Partners
+          </span>
+          <p className="text-sm text-gray-600 mt-3">
+            Explore these financial platforms and services.
+          </p>
+        </div>
+
+        <div className="grid sm:grid-cols-3 gap-4">
+          <a
+            href="https://invite.hisa.co/7fkf/1td8faar"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex min-h-32 items-center justify-center rounded-xl border border-gray-200 bg-gray-50 p-5 transition hover:border-blue-300 hover:bg-blue-50"
+            aria-label="Visit Hisa"
+          >
+            <Image src={hisaLogo} alt="Hisa" width={160} height={80} className="h-16 w-auto object-contain" />
+          </a>
+          <a
+            href="https://www.binance.com/referral/earn-together/refer2earn-usdc/claim?hl=en&ref=GRO_28502_0HVGC&utm_medium=app_share_link_whatsapp&utm_source=referral_entrance"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex min-h-32 items-center justify-center rounded-xl border border-gray-200 bg-gray-50 p-5 transition hover:border-amber-300 hover:bg-amber-50"
+            aria-label="Visit Binance"
+          >
+            <Image src={binanceLogo} alt="Binance" width={160} height={80} className="h-16 w-auto object-contain" />
+          </a>
+          <a
+            href="https://portal.fxpesa.com/live-application/?clickid=375112&affid=C03476222"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex min-h-32 items-center justify-center rounded-xl border border-gray-200 bg-gray-50 p-5 transition hover:border-emerald-300 hover:bg-emerald-50"
+            aria-label="Visit FxPesa"
+          >
+            <Image src={fxpesaLogo} alt="FxPesa" width={160} height={80} className="h-16 w-auto object-contain" />
+          </a>
+        </div>
+        <p className="text-xs text-gray-500">
+          Click on logo to visit the platforms and create an account. Good Luck on your financial journey!
+        </p>
+      </section>
     </div>
   );
 }

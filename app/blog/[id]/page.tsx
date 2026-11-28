@@ -5,11 +5,14 @@ import fs from 'fs';
 import path from 'path';
 import Link from 'next/link';
 import prisma from '@/lib/prisma';
+import Image from 'next/image';
+import binanceLogo from '../../../assets/Binance logo.png';
 
 export const dynamic = 'force-dynamic';
 
 export default async function BlogPost({ params }: { params: { id: string } }) {
   const { id } = params;
+  const isCryptoArticle = id === 'crypto-investing-guide';
 
   let title = 'Untitled Post';
   let content = '';
@@ -81,6 +84,26 @@ export default async function BlogPost({ params }: { params: { id: string } }) {
         <article className="prose prose-slate prose-headings:font-bold prose-a:text-blue-700 prose-img:rounded-xl max-w-none text-sm sm:text-base leading-relaxed text-gray-800 space-y-4">
           <ReactMarkdown remarkPlugins={[remarkGfm]}>{content}</ReactMarkdown>
         </article>
+
+        {isCryptoArticle && (
+          <div className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4 rounded-xl border border-gray-200 bg-gray-50 p-5">
+            <div className="flex items-center gap-4">
+              <Image src={binanceLogo} alt="Binance" width={120} height={60} className="h-12 w-auto object-contain" />
+              <div>
+                <h2 className="text-sm font-bold text-gray-900">Interested in exploring crypto?</h2>
+                <p className="mt-1 text-xs text-gray-600">Review Binance’s terms, fees, and risks before opening an account.</p>
+              </div>
+            </div>
+            <a
+              href="https://www.binance.com/referral/earn-together/refer2earn-usdc/claim?hl=en&ref=GRO_28502_0HVGC&utm_medium=app_share_link_whatsapp&utm_source=referral_entrance"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 whitespace-nowrap rounded-lg bg-blue-900 px-4 py-2.5 text-xs font-semibold text-white shadow transition hover:bg-blue-800"
+            >
+              Open Low-Fee Account ↗
+            </a>
+          </div>
+        )}
 
         {/* Author / Community CTA */}
         <div className="mt-8 pt-6 border-t border-gray-100 flex flex-col sm:flex-row items-center justify-between gap-4 bg-blue-50/50 p-6 rounded-xl">

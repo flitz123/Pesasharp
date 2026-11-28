@@ -254,13 +254,13 @@ export default function InvestmentAnalyzer() {
       {/* Market Snapshot & External Links */}
       <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-4 bg-gray-50 rounded-xl border border-gray-200 text-xs">
         <div>
-          <span className="font-bold text-gray-800">Ready to invest in Kenya?</span>
+          <span className="font-bold text-gray-800">Ready to invest?</span>
           <p className="text-gray-500">
             Research licensed fund managers via the Capital Markets Authority (CMA) and SASRA.
           </p>
         </div>
         <a
-          href="https://ken.en.fxpesa.finance/"
+          href="https://invite.hisa.co/7fkf/1td8faar"
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center gap-1 bg-blue-900 text-white px-4 py-2 rounded-lg font-semibold shadow hover:bg-blue-800 transition whitespace-nowrap"

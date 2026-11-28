@@ -97,7 +97,11 @@ export default async function BlogPage() {
             >
               <div className="space-y-2">
                 <span className="text-[11px] font-bold text-blue-800 bg-blue-50 px-2 py-0.5 rounded uppercase tracking-wider">
-                  {post.source === 'database' ? 'Article' : 'Book Deep Dive'}
+                  {post.id === 'crypto-investing-guide'
+                    ? 'Crypto Guide'
+                    : post.source === 'database'
+                      ? 'Article'
+                      : 'Book Deep Dive'}
                 </span>
                 <h2 className="text-lg font-bold text-gray-900 leading-snug">
                   {post.title}
